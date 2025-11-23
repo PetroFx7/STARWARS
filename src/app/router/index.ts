@@ -3,10 +3,10 @@ import { createRouter, createWebHistory, RouteRecordRaw } from "vue-router";
 const routes: RouteRecordRaw[] = [
   {
     path: "/",
-    name: "Home",
-    component: () => import("@/pages/Home/index.vue"),
+    name: "STARWARS",
+    component: () => import("@/pages/STARWARS/index.vue"),
     meta: {
-      title: "Home - Vue 3 Starter",
+      title: "STAR WARS",
     },
   },
   {

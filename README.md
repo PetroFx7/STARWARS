@@ -2,13 +2,13 @@
 
 Короткий опис
 - Проєкт на Vue + TypeScript, який витягує дані з API Star Wars (SWAPI) і відображає інформацію про фільми.
-- Реалізація частин на Node/npm; код містить комбінацію TypeScript і JavaScript.
+- Реалізація частин на Node/pnpm; код містить комбінацію TypeScript і JavaScript.
 
 Технології
 - TypeScript
 - Vue
 - Node.js
-- npm
+- pnpm
 - Fetch API (використовується в `src/features/sagaSection/composables/api/films.ts`)
 
 Початок роботи (локально)
@@ -17,17 +17,17 @@
 2. Перейти в папку проєкту:
    - `cd STARWARS`
 3. Встановити залежності:
-   - `npm install`
+   - `pnpm install`
 4. Запустити у режимі розробки:
-   - `npm run dev`
+   - `pnpm run dev`
 5. Зібрати для продакшну:
-   - `npm run build`
+   - `pnpm run build`
 
 Стандартні скрипти (приклади)
-- `npm run dev` — запуск в режимі розробки
-- `npm run build` — збірка проєкту
-- `npm run lint` — перевірка лінтером
-- `npm run test` — запуск тестів
+- `pnpm run dev` — запуск в режимі розробки
+- `pnpm run build` — збірка проєкту
+- `pnpm run lint` — перевірка лінтером
+- `pnpm run test` — запуск тестів
 
 Структура проекту (важливі файли/папки)
 - `src/` — основний код

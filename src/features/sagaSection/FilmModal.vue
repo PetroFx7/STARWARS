@@ -4,13 +4,12 @@ import { ref, watch, defineProps, defineEmits } from "vue";
 
 interface Film {
   title: string;
-  episode: number;
-  year: string;
-  director: string;
-  runtime: string;
-  rating: string;
-  description: string;
-  image: string;
+  episode_id : number;
+  opening_crawl : string;
+  director : string;
+  release_date : string;
+  image?: string;
+
 }
 
 const props = defineProps<{
@@ -59,13 +58,13 @@ watch(() => props.isOpen, (newVal) => {
             >
             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
             <div class="absolute top-6 left-6 text-yellow-400 text-6xl md:text-8xl opacity-30">
-              {{ film.episode }}
+              {{ film.title }}
             </div>
           </div>
 
           <div class="p-8 md:p-12">
             <div class="text-yellow-400 tracking-[0.3em] mb-4">
-              EPISODE {{ film.episode }}
+              EPISODE {{ film.episode_id }}
             </div>
             <h2 class="text-4xl md:text-5xl mb-8">
               {{ film.title }}
@@ -79,7 +78,7 @@ watch(() => props.isOpen, (newVal) => {
                     Release Year
                   </div>
                   <div class="text-white">
-                    {{ film.year }}
+                    {{ film.release_date }}
                   </div>
                 </div>
               </div>
@@ -121,7 +120,7 @@ watch(() => props.isOpen, (newVal) => {
                 Synopsis
               </div>
               <p class="text-gray-300 text-lg leading-relaxed">
-                {{ film.description }}
+                {{ film.opening_crawl }}
               </p>
             </div>
 

@@ -4,6 +4,7 @@ import { Motion } from "@motionone/vue";
 const props = defineProps({
   trilogy: Object,
   index: Number,
+  title: String,
 });
 
 
@@ -52,7 +53,7 @@ const isEven = props.index % 2 === 0;
               :viewport="{ once: true }"
               :transition="{ duration: 0.5, delay: i * 0.1 }"
               class="group cursor-pointer"
-              @click="$emit('film-click', episode)"
+              @click="$emit('film-click', episode.id)"
             >
               <div
                 class="flex items-center gap-6 py-4 border-b border-gray-800
@@ -65,7 +66,7 @@ const isEven = props.index % 2 === 0;
                   class="text-gray-500 group-hover:text-yellow-400
                  transition-colors tracking-wider text-lg"
                 >
-                  {{ episode }}
+                  {{ episode.title }}
                 </div>
               </div>
             </Motion>

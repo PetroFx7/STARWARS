@@ -1,76 +1,69 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, onMounted, computed } from "vue";
+
+import { fetchAllFilms, Film } from "./composables/api/films";
 
 import FilmModal from "@/features/sagaSection/FilmModal.vue";
 import TrilogyCard from "@/features/sagaSection/TrilogyCard.vue";
 
+const filmsData = ref<Record<string, Film>>({});
+const selectedFilm = ref<Film | null>(null);
+const isModalOpen = ref(false);
+const loading = ref(false);
+const error = ref<string | null>(null);
 
-interface Film {
-  title: string;
-  episode: number;
-  year: string;
-  director: string;
-  runtime: string;
-  rating: string;
-  description: string;
-  image: string;
-}
-
-const filmsData: Record<string, Film> = {
-  "A New Hope": {
-    title: "A New Hope",
-    episode: 4,
-    year: "1977",
-    director: "George Lucas",
-    runtime: "121 minutes",
-    rating: "8.6/10",
-    description: "Luke Skywalker joins forces with a Jedi Knight...",
-    image: "https://images.unsplash.com/photo-1669024513552-56127b2d0d85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
-  },
-  "The Empire Strikes Back": {
-    title: "The Empire Strikes Back",
-    episode: 5,
-    year: "1980",
-    director: "Irvin Kershner",
-    runtime: "124 minutes",
-    rating: "8.7/10",
-    description: "After the Rebels are brutally overpowered by the Empire...",
-    image: "https://images.unsplash.com/photo-1624556663050-0c70a5d3ccdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
-  },
-};
-
-const trilogies = [
+const trilogies = computed(() => [
   {
     title: "Original Trilogy",
-    period: "1977 - 1983",
-    description: "The legendary journey that started it all...",
-    episodes: ["A New Hope", "The Empire Strikes Back", "Return of the Jedi"],
+    episodes: [4, 5, 6].map(id => ({
+      id,
+      title: filmsData.value[id]?.title || "Loading...",
+    })),
   },
   {
     title: "Prequel Trilogy",
-    period: "1999 - 2005",
-    description: "Witness the fall of the Republic and the rise of the Empire...",
-    episodes: ["The Phantom Menace", "Attack of the Clones", "Revenge of the Sith"],
+    episodes: [1, 2, 3].map(id => ({
+      id,
+      title: filmsData.value[id]?.title || "Loading...",
+    })),
   },
-  {
-    title: "Sequel Trilogy",
-    period: "2015 - 2019",
-    description: "A new generation rises to face the shadows of the past...",
-    episodes: ["The Force Awakens", "The Last Jedi", "The Rise of Skywalker"],
-  },
-];
+]);
 
-const selectedFilm = ref<Film | null>(null);
-const isModalOpen = ref(false);
 
-const handleFilmClick = (filmTitle: string) => {
-  const film = filmsData[filmTitle];
-  if (film) {
-    selectedFilm.value = film;
-    isModalOpen.value = true;
+
+const handleFilmClick = (episodeId: number) => {
+  const film = filmsData.value[String(episodeId)];
+
+  if (!film) {
+    console.warn("Фільм ще не завантажений:", episodeId);
+    return;
+  }
+
+  selectedFilm.value = film;
+  isModalOpen.value = true;
+};
+
+
+const loadFilms = async () => {
+  loading.value = true;
+  try {
+    const films = await fetchAllFilms();
+
+    films.forEach(film => {
+      filmsData.value[film.episode_id] = film;
+    });
+
+  } catch (err: any) {
+    error.value = err.message;
+  } finally {
+    loading.value = false;
   }
 };
+
+
+onMounted(loadFilms);
 </script>
+
 
 <template>
   <section

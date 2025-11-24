@@ -5,27 +5,27 @@ import WorldSlide from "./WorldSlide.vue";
 
 const images = [
   {
-    src: "https://images.unsplash.com/photo-1669024513552-56127b2d0d85?w=1080",
+    src: "https://www.centax.ru/images/compendium/tatooine-artstation.jpg",
     title: "Desert Worlds",
     direction: "left",
   },
   {
-    src: "https://images.unsplash.com/photo-1624556663050-0c70a5d3ccdb?w=1080",
+    src: "https://cdn.shazoo.ru/3498_FO66RMsd7v_ca_20100521_hoth01_800x450.jpg",
     title: "Ice Planets",
     direction: "right",
   },
   {
-    src: "https://images.unsplash.com/photo-1640865651855-68079e656075?w=1080",
+    src: "https://lumiere-a.akamaihd.net/v1/images/databank_endor_01_169_68ba9bdc.jpeg?region=0%2C0%2C1560%2C878",
     title: "Forest Moons",
     direction: "left",
   },
   {
-    src: "https://images.unsplash.com/photo-1695298233687-95a9ed6ce3c1?w=1080",
+    src: "https://lumiere-a.akamaihd.net/v1/images/utapau-1-retina_43dae4af.jpeg?region=0%2C0%2C1200%2C511",
     title: "Mountain Ranges",
     direction: "right",
   },
   {
-    src: "https://images.unsplash.com/photo-1635102639806-6e5bf69aeed1?w=1080",
+    src: "https://lumiere-a.akamaihd.net/v1/images/alderaan-main_f5b676cf.jpeg?region=0%2C40%2C1280%2C640",
     title: "City Worlds",
     direction: "left",
   },

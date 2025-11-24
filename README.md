@@ -7,7 +7,7 @@
 Технології
 - TypeScript
 - Vue
-- Node.js
+- Tailwind CSS
 - pnpm
 - Fetch API (використовується в `src/features/sagaSection/composables/api/films.ts`)
 

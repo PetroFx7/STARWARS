@@ -1,8 +1,10 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
 
+import GallerySection from "@/features/gallerySection/components/GallerySection.vue";
 import HeroSection from "@/features/heroSection/components/HeroSection.vue";
 import IntroSection from "@/features/introSection/components/IntroSection.vue";
+import SagaSection from "@/features/sagaSection/SagaSection.vue";
 import Footer from "@/widgets/Footer.vue";
 import Header from "@/widgets/Header.vue";
 
@@ -27,7 +29,6 @@ onUnmounted(() => {
 
 <template>
   <div class="bg-black text-white">
-    <!-- Scroll Progress Bar -->
     <div class="fixed top-0 left-0 w-full h-0.5 bg-gray-900 z-50">
       <div
         class="h-full bg-yellow-400 transition-all duration-100"
@@ -38,9 +39,9 @@ onUnmounted(() => {
     <Header />
     <HeroSection />
     <IntroSection />
+    <GallerySection />
+    <SagaSection />
 
-    <!--    <GallerySection />-->
-    <!--    <SagaSection />-->
     <!--    <UniverseSection />-->
     <!--    <ExperienceSection />-->
     <Footer />

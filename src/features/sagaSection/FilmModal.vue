@@ -89,7 +89,7 @@ watch(() => props.isOpen, (newVal) => {
                     Runtime
                   </div>
                   <div class="text-white">
-                    {{ film.runtime }}
+                    <!--                    {{ film.runtime }}-->
                   </div>
                 </div>
               </div>
@@ -100,7 +100,7 @@ watch(() => props.isOpen, (newVal) => {
                     Rating
                   </div>
                   <div class="text-white">
-                    {{ film.rating }}
+                    <!--                    {{ film.rating }}-->
                   </div>
                 </div>
               </div>
